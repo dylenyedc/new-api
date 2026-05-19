@@ -1,3 +1,17 @@
+## Prism API
+
+Prism API is a secondary open-source project based on the upstream New API ecosystem and the original One API project. It preserves the open-source license obligations and original project attribution while evolving the product under the Prism API brand.
+
+Future Prism API work will focus on practical AI gateway operations and intelligent routing capabilities, including:
+
+- Intelligent semantic routing for selecting upstream providers by request intent, model capability, latency, and cost.
+- Smarter fallback and failover policies for multi-provider deployments.
+- More granular observability for routing decisions, cost allocation, and request quality.
+
+---
+
+## Original New API README
+
 <div align="center">
 
 ![Prism API](/web/default/public/logo.svg)

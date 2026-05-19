@@ -1,3 +1,17 @@
+## Prism API
+
+Prism API 是基于上游 New API 生态和原 One API 项目进行二次开发与二次开源的项目。项目会遵循原有开源许可证义务，保留原项目归属说明，并在 Prism API 品牌下持续演进。
+
+未来 Prism API 将继续围绕 AI 网关的实际运营场景增强能力，重点规划包括：
+
+- 智能语义路由：根据请求意图、模型能力、延迟和成本自动选择更合适的上游渠道。
+- 更智能的多渠道 fallback 与故障转移策略。
+- 更细粒度的路由决策、成本分摊和请求质量观测能力。
+
+---
+
+## New API 原 README
+
 <div align="center">
 
 ![Prism API](/web/default/public/logo.svg)
