@@ -30,6 +30,7 @@ import { toast } from 'sonner'
 import { useAuthStore } from '@/stores/auth-store'
 import { getStatus } from '@/lib/api'
 import '@/lib/dayjs'
+import { DEFAULT_LOGO, normalizeSystemName } from '@/lib/constants'
 import { applyFaviconToDom } from '@/lib/dom-utils'
 import { handleServerError } from '@/lib/handle-server-error'
 import { DirectionProvider } from './context/direction-provider'
@@ -113,20 +114,24 @@ const rootElement = document.getElementById('root')!
 ;(function initSystemBranding() {
   try {
     if (typeof window === 'undefined' || typeof document === 'undefined') return
-    const apply = (name: string) => {
-      document.title = name
+    const apply = (name?: string | null) => {
+      const normalizedName = normalizeSystemName(name)
+      document.title = normalizedName
       const metaTitle = document.querySelector(
         'meta[name="title"]'
       ) as HTMLMetaElement | null
-      if (metaTitle) metaTitle.setAttribute('content', name)
+      if (metaTitle) metaTitle.setAttribute('content', normalizedName)
+    }
+    const applyLogo = (logo?: string | null) => {
+      applyFaviconToDom(logo || DEFAULT_LOGO)
     }
     // Cache-first
     try {
       const saved = localStorage.getItem('status')
       if (saved) {
         const s = JSON.parse(saved)
-        if (s?.system_name) apply(s.system_name)
-        if (s?.logo) applyFaviconToDom(s.logo)
+        apply(s?.system_name)
+        applyLogo(s?.logo)
       }
     } catch {
       /* empty */
@@ -134,15 +139,24 @@ const rootElement = document.getElementById('root')!
     // Background refresh
     getStatus()
       .then((s) => {
-        if (s?.system_name) {
-          apply(s.system_name as string)
+        if (s) {
+          apply(s.system_name as string | undefined)
+          applyLogo(s.logo as string | undefined)
           try {
-            localStorage.setItem('status', JSON.stringify(s))
+            localStorage.setItem(
+              'status',
+              JSON.stringify({
+                ...s,
+                system_name: normalizeSystemName(
+                  s.system_name as string | undefined
+                ),
+                logo: (s.logo as string | undefined) || DEFAULT_LOGO,
+              })
+            )
           } catch {
             /* empty */
           }
         }
-        if (s?.logo) applyFaviconToDom(s.logo as string)
       })
       .catch(() => {
         /* empty */

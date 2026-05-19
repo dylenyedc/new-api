@@ -17,7 +17,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 import { Link } from '@tanstack/react-router'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Gauge, KeyRound, Route, ShieldCheck } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
 import { HeroTerminalDemo } from '../hero-terminal-demo'
@@ -27,84 +27,98 @@ interface HeroProps {
   isAuthenticated?: boolean
 }
 
+const CAPABILITY_ICONS = [Route, ShieldCheck, Gauge, KeyRound] as const
+
 export function Hero(props: HeroProps) {
   const { t } = useTranslation()
+  const capabilities = [
+    t('Unified routing'),
+    t('Access control'),
+    t('Usage analytics'),
+    t('Key management'),
+  ]
 
   return (
-    <section className='relative z-10 flex flex-col items-center overflow-hidden px-6 pt-28 pb-16 md:pt-36 md:pb-24'>
-      {/* Radial gradient background */}
+    <section className='relative overflow-hidden px-6 pt-28 pb-16 md:pt-36 md:pb-20'>
       <div
         aria-hidden
-        className='pointer-events-none absolute inset-0 -z-10 opacity-25 dark:opacity-[0.12]'
-        style={{
-          background: [
-            'radial-gradient(ellipse 60% 50% at 20% 20%, oklch(0.72 0.18 250 / 80%) 0%, transparent 70%)',
-            'radial-gradient(ellipse 50% 40% at 80% 15%, oklch(0.65 0.15 200 / 60%) 0%, transparent 70%)',
-            'radial-gradient(ellipse 40% 35% at 40% 80%, oklch(0.70 0.12 280 / 40%) 0%, transparent 70%)',
-          ].join(', '),
-        }}
-      />
-      {/* Grid pattern */}
-      <div
-        aria-hidden
-        className='absolute inset-0 -z-10 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_30%,black_20%,transparent_100%)] bg-[size:4rem_4rem] opacity-[0.08]'
+        className='via-border pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent to-transparent'
       />
 
-      <div className='flex max-w-3xl flex-col items-center text-center'>
-        <h1
-          className='landing-animate-fade-up text-[clamp(2rem,5.5vw,3.5rem)] leading-[1.15] font-bold tracking-tight'
-          style={{ animationDelay: '0ms' }}
-        >
-          {t('Unified API Gateway for')}
-          <br />
-          <span className='bg-gradient-to-r from-blue-400 via-violet-400 to-purple-500 bg-clip-text text-transparent'>
-            {t('All Your AI Models')}
-          </span>
-        </h1>
-        <p
-          className='landing-animate-fade-up text-muted-foreground/80 mt-5 max-w-lg text-base leading-relaxed opacity-0 md:text-lg'
-          style={{ animationDelay: '80ms' }}
-        >
-          {t('Power AI applications, manage digital assets, connect the Future')}
-        </p>
-        <div
-          className='landing-animate-fade-up mt-8 flex items-center gap-3 opacity-0'
-          style={{ animationDelay: '160ms' }}
-        >
-          {props.isAuthenticated ? (
-            <Button
-              className='group rounded-lg'
-              render={<Link to='/dashboard' />}
-            >
-              {t('Go to Dashboard')}
-              <ArrowRight className='ml-1 size-3.5 transition-transform duration-200 group-hover:translate-x-0.5' />
-            </Button>
-          ) : (
-            <>
+      <div className='mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[minmax(0,0.92fr)_minmax(420px,1fr)] lg:gap-16'>
+        <div className='max-w-2xl'>
+          <p className='text-muted-foreground mb-5 text-sm font-medium tracking-wide'>
+            {t('Unified API Gateway for AI Teams')}
+          </p>
+          <h1 className='max-w-4xl text-5xl leading-[1.04] font-semibold tracking-tight text-pretty md:text-7xl'>
+            {t('One clean control plane for every model.')}
+          </h1>
+          <p className='text-muted-foreground mt-6 max-w-xl text-lg leading-8 text-pretty md:text-xl'>
+            {t(
+              'Power AI applications, manage digital assets, connect the Future'
+            )}
+          </p>
+
+          <div className='mt-8 flex flex-col gap-3 sm:flex-row'>
+            {props.isAuthenticated ? (
               <Button
-                className='group rounded-lg'
-                render={<Link to='/sign-up' />}
+                size='lg'
+                className='h-11 px-5'
+                render={<Link to='/dashboard' />}
               >
-                {t('Get Started')}
-                <ArrowRight className='ml-1 size-3.5 transition-transform duration-200 group-hover:translate-x-0.5' />
+                {t('Go to Dashboard')}
+                <ArrowRight className='size-4' />
               </Button>
-              <Button
-                variant='outline'
-                className='border-border/50 hover:border-border hover:bg-muted/50 rounded-lg'
-                render={<Link to='/pricing' />}
-              >
-                {t('View Pricing')}
-              </Button>
-            </>
-          )}
+            ) : (
+              <>
+                <Button
+                  size='lg'
+                  className='h-11 px-5'
+                  render={<Link to='/sign-up' />}
+                >
+                  {t('Get Started')}
+                  <ArrowRight className='size-4' />
+                </Button>
+                <Button
+                  size='lg'
+                  variant='outline'
+                  className='h-11 px-5'
+                  render={<Link to='/pricing' />}
+                >
+                  {t('View Pricing')}
+                </Button>
+              </>
+            )}
+          </div>
+
+          <div className='mt-10 grid max-w-xl grid-cols-2 gap-3 sm:grid-cols-4'>
+            {capabilities.map((label, index) => {
+              const Icon = CAPABILITY_ICONS[index]
+              return (
+                <div
+                  key={label}
+                  className='border-border/80 flex min-h-24 flex-col justify-between rounded-lg border bg-white/72 p-3 shadow-[0_16px_40px_-36px_rgb(15_23_42_/_0.5)] backdrop-blur-xl'
+                >
+                  <Icon
+                    className='text-muted-foreground size-4'
+                    strokeWidth={1.8}
+                  />
+                  <span className='text-sm leading-snug font-medium text-pretty'>
+                    {label}
+                  </span>
+                </div>
+              )
+            })}
+          </div>
         </div>
-      </div>
 
-      <div
-        className='landing-animate-fade-up w-full opacity-0'
-        style={{ animationDelay: '300ms' }}
-      >
-        <HeroTerminalDemo />
+        <div className='relative min-w-0'>
+          <div
+            aria-hidden
+            className='absolute -inset-x-8 top-1/2 -z-10 h-40 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,oklch(0.92_0.035_248)_0%,transparent_68%)] blur-3xl'
+          />
+          <HeroTerminalDemo />
+        </div>
       </div>
     </section>
   )

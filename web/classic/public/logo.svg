@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-labelledby="title desc">
+  <title id="title">Prism API</title>
+  <desc id="desc">A dark triangular prism splitting light into a rainbow beam.</desc>
+  <defs>
+    <linearGradient id="bg" x1="20" x2="160" y1="24" y2="156" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="0.46" stop-color="#d8dee8"/>
+      <stop offset="1" stop-color="#8e96a3"/>
+    </linearGradient>
+    <linearGradient id="prism" x1="72" x2="118" y1="42" y2="138" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#32486f"/>
+      <stop offset="0.5" stop-color="#10223f"/>
+      <stop offset="1" stop-color="#07152b"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="58" x2="122" y1="39" y2="139" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e6edf8"/>
+      <stop offset="0.5" stop-color="#8aa1c2"/>
+      <stop offset="1" stop-color="#f8fbff"/>
+    </linearGradient>
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#07111f" flood-opacity="0.35"/>
+    </filter>
+    <filter id="glow" x="-30%" y="-70%" width="170%" height="240%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+  <rect width="180" height="180" rx="34" fill="url(#bg)"/>
+  <g opacity="0.58" filter="url(#glow)">
+    <path d="M0 87 78 70 79 82 0 103Z" fill="#f4f8ff"/>
+    <path d="M101 72 180 85 180 97 99 84Z" fill="#ff353c"/>
+    <path d="M101 80 180 96 180 108 99 91Z" fill="#ff9e22"/>
+    <path d="M101 88 180 108 180 120 98 99Z" fill="#ffef4d"/>
+    <path d="M100 96 180 120 180 132 97 107Z" fill="#38df65"/>
+    <path d="M99 104 180 132 180 144 96 115Z" fill="#24bdff"/>
+    <path d="M98 112 180 144 180 156 95 123Z" fill="#4357ff"/>
+    <path d="M97 120 180 156 180 168 94 131Z" fill="#9d38ff"/>
+  </g>
+  <g filter="url(#softShadow)">
+    <path d="M90 30 31 137h118Z" fill="#08142a" stroke="#0b1c3a" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M90 43 43 130h94Z" fill="url(#prism)" stroke="url(#edge)" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M47 126h86L90 47Z" fill="none" stroke="#0b1428" stroke-opacity="0.58" stroke-width="2"/>
+    <path d="M55 91 132 77 125 89 49 102Z" fill="#eef5ff" opacity="0.7"/>
+    <path d="M63 53 48 128 58 128 93 48Z" fill="#f7fbff" opacity="0.55"/>
+  </g>
+</svg>

@@ -34,7 +34,7 @@ export function Home() {
     return (
       <PublicLayout showMainContainer={false}>
         <main className='flex min-h-screen items-center justify-center'>
-          <div className='text-muted-foreground'>{t('Loading...')}</div>
+          <div className='text-muted-foreground'>{t('Loading…')}</div>
         </main>
       </PublicLayout>
     )

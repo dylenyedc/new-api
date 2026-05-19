@@ -42,9 +42,24 @@ For commercial licensing, please contact support@quantumnous.com
   }
   html {
     @apply overflow-x-hidden font-sans;
+    color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
   }
   body {
-    @apply bg-background text-foreground has-[div[data-variant='inset']]:bg-sidebar min-h-svh w-full font-sans;
+    @apply bg-background text-foreground has-[div[data-variant='inset']]:bg-sidebar min-h-svh w-full overflow-x-hidden font-sans antialiased;
+    background:
+      linear-gradient(180deg, oklch(1 0 0) 0%, var(--background) 28rem),
+      var(--background);
+    text-rendering: optimizeLegibility;
+    touch-action: manipulation;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  ::selection {
+    background: oklch(0.83 0.06 250 / 42%);
   }
 
   /* Keep sticky headers stable while primitives lock body scrolling. */
@@ -54,7 +69,8 @@ For commercial licensing, please contact support@quantumnous.com
 
   /* Cursor pointer for buttons */
   button:not(:disabled),
-  [role='button']:not(:disabled) {
+  [role='button']:not(:disabled),
+  a[href] {
     cursor: pointer;
   }
 
@@ -212,23 +228,23 @@ For commercial licensing, please contact support@quantumnous.com
 
   /* Glass morphism effects - matching Launch UI template */
   .glass-1 {
-    @apply border-border from-card/80 to-card/40 dark:border-border/10 dark:border-b-border/5 dark:border-t-border/20 dark:from-card/5 dark:to-card/0 border bg-linear-to-b;
+    @apply border-border/70 dark:border-border/10 dark:bg-card/80 bg-white/85 shadow-[0_18px_50px_-34px_rgb(15_23_42_/_0.32)] backdrop-blur-xl;
   }
 
   .glass-2 {
-    @apply border-border from-card/100 to-card/80 dark:border-border/10 dark:border-b-border/5 dark:border-t-border/20 dark:from-card/10 dark:to-card/5 border bg-linear-to-b;
+    @apply border-border/70 dark:border-border/10 dark:bg-card/85 bg-white/92 shadow-[0_24px_70px_-42px_rgb(15_23_42_/_0.35)] backdrop-blur-xl;
   }
 
   .glass-3 {
-    @apply border-border from-card/30 to-card/20 dark:border-border/10 dark:border-t-border/20 dark:border-b-border/5 dark:from-primary/5 dark:to-primary/2 border bg-linear-to-b;
+    @apply border-border/70 dark:border-border/10 dark:bg-card/80 bg-white/88 shadow-[0_28px_90px_-56px_rgb(15_23_42_/_0.38)] backdrop-blur-2xl;
   }
 
   .glass-4 {
-    @apply border-border border-b-input/90 from-card/60 to-card/20 dark:border-border/10 dark:border-t-border/30 dark:from-primary/10 dark:to-primary/5 border bg-linear-to-b dark:border-b-0;
+    @apply border-border/70 dark:border-border/10 dark:bg-card/80 bg-white/80 shadow-[0_18px_50px_-38px_rgb(15_23_42_/_0.32)] backdrop-blur-xl;
   }
 
   .glass-5 {
-    @apply border-border border-b-input from-card/100 to-card/20 dark:border-border/10 dark:border-t-border/30 dark:from-primary/15 dark:to-primary/5 border bg-linear-to-b dark:border-b-0;
+    @apply border-border/70 dark:border-border/10 dark:bg-card/85 bg-white/95 shadow-[0_20px_60px_-42px_rgb(15_23_42_/_0.34)] backdrop-blur-xl;
   }
 
   /* Fade effects - matching Launch UI template */

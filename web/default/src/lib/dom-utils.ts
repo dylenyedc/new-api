@@ -25,6 +25,7 @@ export function applyFaviconToDom(url: string) {
     if (existing.length === 1 && existing[0].href === next) return
     const link = document.createElement('link')
     link.rel = 'icon'
+    if (url.endsWith('.svg')) link.type = 'image/svg+xml'
     link.href = url
     existing.forEach((l) => l.remove())
     document.head.appendChild(link)

@@ -21,8 +21,16 @@ For commercial licensing, please contact support@quantumnous.com
  */
 
 // System Configuration Defaults
-export const DEFAULT_SYSTEM_NAME = 'New API'
-export const DEFAULT_LOGO = '/logo.png'
+export const DEFAULT_SYSTEM_NAME = 'Prism API'
+export const DEFAULT_LOGO = '/logo.svg'
+
+const LEGACY_SYSTEM_NAMES = new Set(['New API', 'NewAPI', 'NEWAPI'])
+
+export function normalizeSystemName(name?: string | null) {
+  const trimmed = name?.trim()
+  if (!trimmed || LEGACY_SYSTEM_NAMES.has(trimmed)) return DEFAULT_SYSTEM_NAME
+  return trimmed
+}
 
 // LocalStorage Keys
 export const STORAGE_KEYS = {

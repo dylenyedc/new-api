@@ -106,7 +106,12 @@ const PageLayout = () => {
     loadStatus().catch(console.error);
     let systemName = getSystemName();
     if (systemName) {
-      document.title = systemName;
+      document.title =
+        systemName === 'New API' ||
+        systemName === 'NewAPI' ||
+        systemName === 'NEWAPI'
+          ? 'Prism API'
+          : systemName;
     }
     let logo = getLogo();
     if (logo) {

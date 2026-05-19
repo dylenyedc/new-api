@@ -1,8 +1,8 @@
 <div align="center">
 
-![new-api](/web/default/public/logo.png)
+![Prism API](/web/default/public/logo.svg)
 
-# New API
+# Prism API
 
 🍥 **Next-Generation Large Model Gateway and AI Asset Management System**
 
@@ -377,7 +377,7 @@ docker run --name new-api -d --restart always \
 <summary><strong>Method 3: BaoTa Panel</strong></summary>
 
 1. Install BaoTa Panel (≥ 9.2.0 version)
-2. Search for **New-API** in the application store
+2. Search for **Prism API** in the application store
 3. One-click installation
 
 📖 [Tutorial with images](./docs/BT.md)
@@ -414,7 +414,7 @@ docker run --name new-api -d --restart always \
 | Project | Description |
 |------|------|
 | [new-api-key-tool](https://github.com/Calcium-Ion/new-api-key-tool) | Key quota query tool |
-| [new-api-horizon](https://github.com/Calcium-Ion/new-api-horizon) | New API high-performance optimized version |
+| [new-api-horizon](https://github.com/Calcium-Ion/new-api-horizon) | Prism API high-performance optimized version |
 
 ---
 
@@ -452,7 +452,7 @@ Welcome all forms of contribution!
 
 <div align="center">
 
-### 💖 Thank you for using New API
+### 💖 Thank you for using Prism API
 
 If this project is helpful to you, welcome to give us a ⭐️ Star！
 
